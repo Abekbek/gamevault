@@ -11,7 +11,7 @@ gamevault/
 ├── app.py                  # Aplikasi utama Flask, RBAC, upload/download, logging, & SQLite
 ├── requirements.txt        # Dependensi Python minimal (Flask==3.1.0)
 ├── Dockerfile              # Multi-control hardened image (python:3.12-slim + non-root user)
-├── .dockerignore           # Pengecualian secret, database lokal, screenshot, dan file dev
+├── .dockerignore           # Pengecualian secret, database lokal, dan file dev
 ├── .gitignore              # Pengecualian .env dan data/ dari Git repository
 ├── .env.example            # Template environment variable (nilai kosong)
 ├── static/
