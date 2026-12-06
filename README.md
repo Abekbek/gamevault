@@ -51,31 +51,38 @@ gamevault/
 
 ### 1. Halaman Login
 Tampilan halaman login bergaya itch.io dengan autentikasi sesi `HttpOnly`.
-![Halaman Login](login.png)
+
+![Halaman Login](screenshot/login.png)
 
 ### 2. Dashboard Admin (`/dashboard` - Role `ADMIN`)
 Admin dapat melihat seluruh rilis game (baik `Published` maupun `Draft`), mengakses menu **Creator Dashboard** & **Upload Game**, serta mengelola rilis.
-![Dashboard Admin](dashboard-admin.png)
+
+![Dashboard Admin](screenshot/dashboard-admin.png)
 
 ### 3. Dashboard User (`/dashboard` - Role `USER` / Least Privilege)
 Penerapan *Least Privilege*: akun `USER` hanya dapat melihat rilis berstatus `Published`, filter status terkunci ke `Published Only`, dan menu admin disembunyikan.
-![Dashboard User RBAC](dashboard-user-rbac.png)
+
+![Dashboard User RBAC](screenshot/dashboard-user-rbac.png)
 
 ### 4. Akses Ditolak (`HTTP 403 Access Denied`)
 Saat `USER` mencoba mengakses halaman atau endpoint admin secara langsung via URL (`/admin` atau `/admin/add`), server menolak dengan **HTTP 403** dan mencatat kejadian ke log keamanan.
-![Akses Ditolak 403](access-denied-403.png)
+
+![Akses Ditolak 403](screenshot/access-denied-403.png)
 
 ### 5. Creator Dashboard (`/admin`)
 Panel manajemen khusus `ADMIN` yang menampilkan ringkasan statistik (*Total Releases*, *Published*, *Drafts*) serta tabel aksi **View**, **Edit**, dan **Delete**.
-![Creator Dashboard](creator-dashboard.png)
+
+![Creator Dashboard](screenshot/creator-dashboard.png)
 
 ### 6. Form Upload / Tambah Rilis Game (`/admin/add`)
 Form pembuatan/pembaruan rilis game yang mendukung unggah gambar sampul dan paket `.zip` langsung dengan perhitungan checksum `SHA-256` otomatis.
-![Upload Game](upload-game.png)
+
+![Upload Game](screenshot/upload-game.png)
 
 ### 7. Halaman Detail Rilis (`/games/<id>`)
 Menampilkan banner sampul, catatan rilis, digest `SHA-256` untuk verifikasi integritas paket, dan tombol unduhan aman berproteksi RBAC (`/download/<id>`).
-![Detail Rilis Game](game-detail.png)
+
+![Detail Rilis Game](screenshot/game-detail.png)
 
 ---
 

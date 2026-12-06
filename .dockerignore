@@ -19,3 +19,6 @@ venv/
 .gitignore
 .vscode/
 .idea/
+*.png
+screenshot/
+screenshots/
