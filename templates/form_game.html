@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Edit Release{% else %}Create New Release{% endif %} - GameVault{% endblock %}
+
+{% block content %}
+<div class="gv-narrow-container">
+  <section class="gv-panel">
+    <div class="gv-panel-header">
+      <div>
+        <h1>{% if mode == 'edit' %}Edit Release: {{ game['title'] }}{% else %}Create a new release{% endif %}</h1>
+        <p class="gv-help" style="margin-top: 4px;">
+          Publish verified game artifacts with SHA-256 integrity metadata.
+        </p>
+      </div>
+      <a href="{{ url_for('admin_panel') }}" class="gv-btn gv-btn-secondary gv-btn-sm">&larr; Creator Dashboard</a>
+    </div>
+
+    {% if errors %}
+    <div class="gv-alert gv-alert-error" role="alert">
+      <strong>Please fix the following issues:</strong>
+      <ul style="margin: 6px 0 0; padding-left: 18px;">
+        {% for err in errors %}
+        <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <form method="post"
+          enctype="multipart/form-data"
+          action="{% if mode == 'edit' %}{{ url_for('admin_edit', game_id=game['id']) }}{% else %}{{ url_for('admin_add') }}{% endif %}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="title">Title</label>
+        <input class="gv-input" type="text" id="title" name="title"
+               value="{{ game['title'] }}" placeholder="e.g. Neon Drift: Cyber Valley" required>
+      </div>
+
+      <div class="gv-form-grid-2">
+        <div class="gv-form-group">
+          <label class="gv-label" for="genre">Genre</label>
+          <input class="gv-input" type="text" id="genre" name="genre"
+                 value="{{ game['genre'] }}" placeholder="e.g. Action, RPG, Racing" required>
+        </div>
+
+        <div class="gv-form-group">
+          <label class="gv-label" for="version">Version</label>
+          <input class="gv-input" type="text" id="version" name="version"
+                 value="{{ game['version'] }}" placeholder="e.g. v1.0.0" required>
+        </div>
+      </div>
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="cover_image">
+          Cover Image <span style="font-weight: 400; color: var(--gv-text-subtle);">(Optional - PNG, JPG, WEBP, GIF)</span>
+        </label>
+        {% if game.get('cover_key') and game.get('id') %}
+        <div style="margin-bottom: 10px;">
+          <img src="{{ url_for('game_cover', game_id=game['id']) }}" alt="Current cover" class="gv-cover-preview" id="cover-preview-img">
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gv-text-muted); cursor: pointer;">
+            <input type="checkbox" name="remove_cover" value="1">
+            Remove current cover image
+          </label>
+        </div>
+        {% else %}
+        <img src="" alt="Cover preview" class="gv-cover-preview" id="cover-preview-img" style="display: none;">
+        {% endif %}
+        <input class="gv-input" type="file" id="cover_image" name="cover_image"
+               accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif">
+        <p class="gv-help">Recommended itch.io ratio 315&times;250 or 16:10 (max 10 MB). Displayed on Browse Games cards.</p>
+      </div>
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="game_file">Upload Game Package (.zip)</label>
+        {% if game.get('file_name') %}
+        <div class="gv-security-note" style="margin-bottom: 8px;">
+          Current uploaded package: <strong>{{ game['file_name'] }}</strong>
+          (leave file picker empty to keep this archive).
+        </div>
+        {% endif %}
+        <input class="gv-input" type="file" id="game_file" name="game_file" accept=".zip,application/zip">
+        <p class="gv-help">
+          Upload a <code>.zip</code> archive directly (max 250 MB). SHA-256 checksum and secure download link are generated automatically.
+        </p>
+      </div>
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="download_url">
+          External Download URL <span style="font-weight: 400; color: var(--gv-text-subtle);">(Optional if uploading .zip)</span>
+        </label>
+        <input class="gv-input" type="url" id="download_url" name="download_url"
+               value="{{ '' if game.get('file_key') else game['download_url'] }}"
+               placeholder="https://cdn.gamevault.local/releases/build.zip">
+        <p class="gv-help">Use this only if hosting the build externally (must start with https:// or http://).</p>
+      </div>
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="checksum_sha256">
+          SHA-256 Checksum <span style="font-weight: 400; color: var(--gv-text-subtle);">(Auto-computed if uploading .zip)</span>
+        </label>
+        <input class="gv-input gv-mono" type="text" id="checksum_sha256" name="checksum_sha256"
+               value="{{ game['checksum_sha256'] }}"
+               placeholder="64-character hexadecimal SHA-256 digest"
+               maxlength="64">
+        <p class="gv-help">Required for external URLs; automatically calculated from your .zip upload.</p>
+      </div>
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="status">Visibility &amp; Status</label>
+        <select class="gv-select" id="status" name="status">
+          <option value="Draft" {% if game['status'] == 'Draft' %}selected{% endif %}>
+            Draft - Restricted to ADMIN Creator Dashboard only
+          </option>
+          <option value="Published" {% if game['status'] == 'Published' %}selected{% endif %}>
+            Published - Visible to all authenticated users on Browse Games
+          </option>
+        </select>
+      </div>
+
+      <div class="gv-form-group">
+        <label class="gv-label" for="release_notes">Release Notes</label>
+        <textarea class="gv-textarea" id="release_notes" name="release_notes"
+                  placeholder="Describe features, changelog, and platform notes..." required>{{ game['release_notes'] }}</textarea>
+      </div>
+
+      <div class="gv-login-actions">
+        <button type="submit" class="gv-btn gv-btn-primary">
+          {% if mode == 'edit' %}Save Changes{% else %}Save Release{% endif %}
+        </button>
+        <a href="{{ url_for('admin_panel') }}" class="gv-btn gv-btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var input = document.getElementById("cover_image");
+    var preview = document.getElementById("cover-preview-img");
+    if (!input || !preview) return;
+    input.addEventListener("change", function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        preview.src = e.target.result;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+  })();
+</script>
+{% endblock %}

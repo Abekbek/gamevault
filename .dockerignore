@@ -1,0 +1,21 @@
+# Secrets & Local Env
+.env
+*.env
+
+# Local Database & Runtime State
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python Caches & Virtualenvs
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# VCS, IDE & Docs
+.git/
+.gitignore
+.vscode/
+.idea/

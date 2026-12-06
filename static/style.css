@@ -1,0 +1,1063 @@
+/* GameVault - itch.io-inspired Clean Storefront & Creator Dashboard Theme */
+
+:root {
+  --gv-bg: #f4f4f4;
+  --gv-surface: #ffffff;
+  --gv-border: #dadada;
+  --gv-border-light: #ebebeb;
+  --gv-input-border: #cdcdcd;
+  --gv-input-focus: #4b3d60;
+  --gv-text: #222222;
+  --gv-text-secondary: #434343;
+  --gv-text-muted: #606060;
+  --gv-text-subtle: #858585;
+  --gv-accent: #ff2449;
+  --gv-accent-hover: #ff3c5d;
+  --gv-accent-soft: #fff2f4;
+  --gv-accent-outline: #f59aa8;
+  --gv-coral: #fa5c5c;
+  --gv-green: #228b54;
+  --gv-green-bg: #eaf7ef;
+  --gv-amber: #b45309;
+  --gv-amber-bg: #fef3c7;
+  --gv-danger: #c81e1e;
+  --gv-danger-bg: #fde8e8;
+  --gv-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --gv-font: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--gv-bg);
+  color: var(--gv-text);
+  font-family: var(--gv-font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #da2c49;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Top Navigation Header (itch.io style)
+   ============================================================ */
+
+.gv-header {
+  background: var(--gv-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.gv-header-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gv-text);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.gv-brand:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.gv-brand img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.gv-nav {
+  display: flex;
+  align-items: stretch;
+  height: 52px;
+  gap: 4px;
+}
+
+.gv-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--gv-text);
+  font-weight: 700;
+  font-size: 14px;
+  border-bottom: 4px solid transparent;
+  border-top: 4px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gv-nav-link:hover {
+  color: var(--gv-accent);
+  text-decoration: none;
+}
+
+.gv-nav-link.active {
+  border-bottom-color: var(--gv-accent);
+  color: var(--gv-text);
+}
+
+.gv-header-search {
+  flex: 1;
+  max-width: 380px;
+  position: relative;
+}
+
+.gv-header-search input {
+  width: 100%;
+  background: var(--gv-bg);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 7px 34px 7px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--gv-text);
+}
+
+.gv-header-search input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--gv-input-border);
+}
+
+.gv-header-search button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--gv-text-subtle);
+  display: flex;
+  align-items: center;
+}
+
+.gv-header-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.gv-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gv-text-secondary);
+}
+
+.gv-role-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gv-role-admin {
+  background: var(--gv-accent-soft);
+  color: #c81938;
+  border: 1px solid var(--gv-accent-outline);
+}
+
+.gv-role-user {
+  background: #efefef;
+  color: #555555;
+  border: 1px solid #d4d4d4;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.gv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.25;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.gv-btn:hover {
+  text-decoration: none;
+}
+
+.gv-btn-primary {
+  background: var(--gv-accent);
+  color: #ffffff;
+  border-color: var(--gv-accent);
+}
+
+.gv-btn-primary:hover {
+  background: var(--gv-accent-hover);
+  border-color: var(--gv-accent-hover);
+  color: #ffffff;
+}
+
+.gv-btn-outline {
+  background: #ffffff;
+  color: #da2c49;
+  border-color: var(--gv-accent-outline);
+}
+
+.gv-btn-outline:hover {
+  background: var(--gv-accent-soft);
+}
+
+.gv-btn-secondary {
+  background: #ffffff;
+  color: var(--gv-text-secondary);
+  border-color: var(--gv-input-border);
+}
+
+.gv-btn-secondary:hover {
+  background: #f8f8f8;
+  border-color: #999999;
+}
+
+.gv-btn-danger {
+  background: #ffffff;
+  color: var(--gv-danger);
+  border-color: #f2b4b4;
+}
+
+.gv-btn-danger:hover {
+  background: var(--gv-danger-bg);
+  border-color: var(--gv-danger);
+}
+
+.gv-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ============================================================
+   Login Page (Exact itch.io Login Aesthetic)
+   ============================================================ */
+
+.gv-login-header {
+  background: var(--gv-surface);
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--gv-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.gv-login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gv-text);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.gv-login-brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.gv-login-wrapper {
+  padding: 36px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gv-login-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 2px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.gv-login-card-header {
+  padding: 20px 25px 16px;
+  border-bottom: 1px solid var(--gv-border-light);
+}
+
+.gv-login-card-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--gv-text);
+}
+
+.gv-login-card-body {
+  padding: 22px 25px;
+}
+
+.gv-login-card-footer {
+  padding: 15px 25px;
+  border-top: 1px solid var(--gv-border-light);
+  font-size: 13px;
+  color: var(--gv-text-muted);
+}
+
+.gv-login-divider {
+  border: 0;
+  border-top: 1px solid var(--gv-border-light);
+  margin: 22px 0 18px;
+}
+
+.gv-login-alt-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gv-text-secondary);
+}
+
+.gv-login-site-footer {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gv-text-subtle);
+}
+
+.gv-login-site-footer span {
+  color: var(--gv-text-subtle);
+}
+
+/* ============================================================
+   Forms & Inputs (itch.io style)
+   ============================================================ */
+
+.gv-form-group {
+  margin-bottom: 16px;
+}
+
+.gv-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gv-text-secondary);
+}
+
+.gv-help {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--gv-text-subtle);
+}
+
+.gv-input,
+.gv-select,
+.gv-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--gv-text);
+  background: #ffffff;
+  border: 2px solid var(--gv-input-border);
+  border-radius: 3px;
+  transition: border-color 0.12s ease;
+}
+
+.gv-input::placeholder,
+.gv-textarea::placeholder {
+  color: #a0a0a0;
+}
+
+.gv-input:focus,
+.gv-select:focus,
+.gv-textarea:focus {
+  outline: none;
+  border-color: var(--gv-input-focus);
+}
+
+.gv-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.gv-login-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.gv-muted-inline {
+  font-size: 13px;
+  color: var(--gv-text-subtle);
+}
+
+/* ============================================================
+   Alerts / Flash Banners
+   ============================================================ */
+
+.gv-alert {
+  padding: 11px 14px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+.gv-flash {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.gv-flash.gv-flash-hiding {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.gv-alert-error,
+.gv-alert-danger {
+  background: var(--gv-danger-bg);
+  color: var(--gv-danger);
+  border-color: #f4b8b8;
+}
+
+.gv-alert-success {
+  background: var(--gv-green-bg);
+  color: var(--gv-green);
+  border-color: #b7e4c7;
+}
+
+.gv-alert-warning {
+  background: var(--gv-amber-bg);
+  color: var(--gv-amber);
+  border-color: #fcd34d;
+}
+
+.gv-alert-info {
+  background: #eef4ff;
+  color: #1e40af;
+  border-color: #bfdbfe;
+}
+
+/* ============================================================
+   Browse Dashboard Layout (itch.io Browse Games)
+   ============================================================ */
+
+.gv-page-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.gv-browse-layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.gv-sidebar {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 2px;
+  padding: 16px;
+}
+
+.gv-sidebar-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gv-text-muted);
+}
+
+.gv-filter-group {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gv-border-light);
+}
+
+.gv-filter-group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.gv-filter-heading {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--gv-text-secondary);
+}
+
+.gv-filter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gv-filter-list li {
+  margin-bottom: 4px;
+}
+
+.gv-filter-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 13px;
+  color: var(--gv-text-secondary);
+  text-decoration: none;
+}
+
+.gv-filter-link:hover {
+  background: var(--gv-bg);
+  text-decoration: none;
+}
+
+.gv-filter-link.active {
+  background: var(--gv-accent-soft);
+  color: #c81938;
+  font-weight: 700;
+}
+
+.gv-security-note {
+  background: #fafafa;
+  border: 1px solid var(--gv-border-light);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--gv-text-muted);
+}
+
+.gv-security-note strong {
+  color: var(--gv-text);
+}
+
+.gv-browse-main {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 2px;
+  padding: 20px 24px;
+}
+
+.gv-browse-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--gv-border-light);
+}
+
+.gv-browse-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gv-text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.gv-result-count {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gv-text-subtle);
+}
+
+/* ============================================================
+   Game Cards Grid (itch.io Game Cell Style)
+   ============================================================ */
+
+.gv-game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 20px;
+}
+
+.gv-game-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--gv-border-light);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.gv-game-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.gv-game-thumb {
+  position: relative;
+  aspect-ratio: 315 / 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: #ffffff;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.gv-game-thumb:hover {
+  text-decoration: none;
+}
+
+.gv-thumb-published {
+  background: linear-gradient(135deg, #2b2d42 0%, #ef233c 100%);
+}
+
+.gv-thumb-draft {
+  background: linear-gradient(135deg, #3f3d56 0%, #6c63ff 100%);
+}
+
+.gv-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gv-thumb-monogram {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  padding: 22px 10px 6px;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.gv-thumb-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.gv-version-tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: rgba(18, 18, 22, 0.78);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.gv-status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.gv-status-overlay {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+}
+
+.gv-status-published {
+  background: var(--gv-green-bg);
+  color: var(--gv-green);
+  border: 1px solid #9bd8b3;
+}
+
+.gv-status-draft {
+  background: var(--gv-amber-bg);
+  color: var(--gv-amber);
+  border: 1px solid #f7c948;
+}
+
+.gv-game-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gv-game-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.gv-game-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--gv-text);
+  line-height: 1.25;
+}
+
+.gv-game-title a {
+  color: var(--gv-text);
+}
+
+.gv-game-title a:hover {
+  color: var(--gv-accent);
+}
+
+.gv-game-notes {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--gv-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.gv-game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gv-text-subtle);
+  margin-bottom: 10px;
+}
+
+.gv-checksum-mini {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  background: var(--gv-bg);
+  padding: 4px 7px;
+  border-radius: 2px;
+  color: var(--gv-text-muted);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gv-game-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================
+   Creator Dashboard & Tables (admin.html)
+   ============================================================ */
+
+.gv-panel {
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 2px;
+  padding: 22px 24px;
+}
+
+.gv-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--gv-border-light);
+}
+
+.gv-panel-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.gv-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.gv-stat-card {
+  background: #fafafa;
+  border: 1px solid var(--gv-border-light);
+  border-radius: 2px;
+  padding: 14px 16px;
+}
+
+.gv-stat-value {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--gv-text);
+  line-height: 1.1;
+}
+
+.gv-stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gv-text-subtle);
+  margin-top: 4px;
+}
+
+.gv-table-wrap {
+  overflow-x: auto;
+}
+
+.gv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.gv-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #fafafa;
+  border-bottom: 2px solid var(--gv-border);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gv-text-muted);
+}
+
+.gv-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--gv-border-light);
+  vertical-align: middle;
+}
+
+.gv-table tr:hover td {
+  background: #fcfcfc;
+}
+
+.gv-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gv-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ============================================================
+   Form Card & Detail Page
+   ============================================================ */
+
+.gv-narrow-container {
+  max-width: 780px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.gv-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gv-detail-banner {
+  border-radius: 2px;
+  padding: 28px 26px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gv-detail-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.gv-detail-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 18, 24, 0.84) 0%, rgba(18, 18, 24, 0.52) 100%);
+  z-index: 0;
+}
+
+.gv-cover-preview {
+  display: block;
+  width: 220px;
+  aspect-ratio: 315 / 210;
+  object-fit: cover;
+  border: 1px solid var(--gv-border);
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.gv-admin-mini-thumb {
+  width: 48px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--gv-border-light);
+  vertical-align: middle;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.gv-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 22px;
+}
+
+.gv-checksum-box {
+  background: var(--gv-bg);
+  border: 1px solid var(--gv-border);
+  border-radius: 3px;
+  padding: 10px 12px;
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: var(--gv-text-secondary);
+}
+
+/* ============================================================
+   403 Error Card
+   ============================================================ */
+
+.gv-error-card {
+  max-width: 540px;
+  margin: 48px auto;
+  background: var(--gv-surface);
+  border: 1px solid var(--gv-border);
+  border-radius: 2px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: var(--gv-shadow);
+}
+
+.gv-error-code {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: var(--gv-danger-bg);
+  color: var(--gv-danger);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.gv-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--gv-text-subtle);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.gv-footer {
+  max-width: 1380px;
+  margin: 24px auto 32px;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--gv-text-subtle);
+}
+
+@media (max-width: 860px) {
+  .gv-browse-layout,
+  .gv-detail-grid,
+  .gv-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .gv-header-search {
+    display: none;
+  }
+}

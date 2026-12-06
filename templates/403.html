@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}403 Access Denied - GameVault{% endblock %}
+
+{% block content %}
+<div class="gv-page-container">
+  <section class="gv-error-card" role="alert">
+    <img src="{{ url_for('static', filename='icon.svg') }}" alt="GameVault Icon" width="48" height="48" style="margin-bottom: 10px;">
+    <div>
+      <span class="gv-error-code">HTTP 403 &bull; Access Denied</span>
+    </div>
+    <h1 style="margin: 0 0 10px; font-size: 24px; font-weight: 900;">Restricted Administrator Area</h1>
+    <p style="color: var(--gv-text-muted); margin: 0 0 18px;">
+      Your account (<strong>{{ current_user or 'guest' }}</strong>, role: <strong>{{ current_role or 'NONE' }}</strong>)
+      does not have permission to access <code>{{ attempted_path or request.path }}</code>.
+    </p>
+    <div class="gv-security-note" style="text-align: left; margin-bottom: 20px;">
+      <strong>Zero-Trust RBAC Enforcement:</strong> This unauthorized attempt has been logged to stdout security audit logs.
+      Only users with the <code>ADMIN</code> role may access Creator Dashboard or draft builds.
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="gv-btn gv-btn-primary">Back to Browse Games</a>
+  </section>
+</div>
+{% endblock %}

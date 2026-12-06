@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ game['title'] }} - GameVault{% endblock %}
+
+{% block content %}
+<div class="gv-page-container">
+  <div class="gv-panel" style="max-width: 1020px; margin: 0 auto;">
+    <div class="gv-detail-banner {% if game['status'] == 'Published' %}gv-thumb-published{% else %}gv-thumb-draft{% endif %}">
+      {% if game['cover_key'] %}
+      <img src="{{ url_for('game_cover', game_id=game['id']) }}" alt="{{ game['title'] }} cover" class="gv-detail-banner-bg">
+      <div class="gv-detail-banner-scrim"></div>
+      {% endif %}
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1;">
+        <div>
+          <span class="gv-status-pill {% if game['status'] == 'Published' %}gv-status-published{% else %}gv-status-draft{% endif %}" style="margin-bottom: 10px;">
+            {{ game['status'] }}
+          </span>
+          <h1 style="margin: 0; font-size: 28px; font-weight: 900;">{{ game['title'] }}</h1>
+          <div style="margin-top: 6px; font-size: 14px; opacity: 0.92;">
+            Genre: <strong>{{ game['genre'] }}</strong> &bull; Version: <strong>{{ game['version'] }}</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <a href="{{ url_for('dashboard') }}" class="gv-btn gv-btn-secondary gv-btn-sm">&larr; Back to Browse</a>
+          {% if current_role == 'ADMIN' %}
+          <a href="{{ url_for('admin_edit', game_id=game['id']) }}" class="gv-btn gv-btn-primary gv-btn-sm">Edit Release</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="gv-detail-grid">
+      <div>
+        <h2 style="margin-top: 0; font-size: 18px; font-weight: 900;">Release Notes</h2>
+        <p style="color: var(--gv-text-secondary); white-space: pre-line;">{{ game['release_notes'] }}</p>
+
+        <h3 style="margin-top: 22px; font-size: 15px; font-weight: 900;">Package Integrity Verification (SHA-256)</h3>
+        <div class="gv-checksum-box">{{ game['checksum_sha256'] }}</div>
+        <p class="gv-help">Compare this SHA-256 digest against the downloaded archive before running the build.</p>
+      </div>
+
+      <aside class="gv-sidebar">
+        <h3 class="gv-sidebar-title">Download Release</h3>
+        <p style="font-size: 13px; color: var(--gv-text-muted); margin-top: 0;">
+          Build <strong>{{ game['version'] }}</strong> &bull; Updated {{ game['updated_at'] }}
+        </p>
+        {% if game['file_key'] %}
+        <a href="{{ url_for('download_game', game_id=game['id']) }}"
+           class="gv-btn gv-btn-primary" style="width: 100%; margin-bottom: 10px;">
+          Download Build (.zip)
+        </a>
+        <div class="gv-checksum-mini" title="{{ game['file_name'] }}" style="margin-bottom: 0;">
+          Package: {{ game['file_name'] }}
+        </div>
+        {% else %}
+        <a href="{{ game['download_url'] }}" target="_blank" rel="noopener noreferrer"
+           class="gv-btn gv-btn-primary" style="width: 100%; margin-bottom: 10px;">
+          Download Build
+        </a>
+        <div class="gv-checksum-mini" title="{{ game['download_url'] }}" style="margin-bottom: 0;">
+          {{ game['download_url'] }}
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}

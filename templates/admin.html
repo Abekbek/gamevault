@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Creator Dashboard - GameVault{% endblock %}
+
+{% block content %}
+<div class="gv-page-container">
+  <section class="gv-panel">
+    <div class="gv-panel-header">
+      <div>
+        <h1>Creator Dashboard</h1>
+        <p class="gv-help" style="margin-top: 4px;">
+          Manage published releases and internal draft builds (ADMIN Role Only).
+        </p>
+      </div>
+      <a href="{{ url_for('admin_add') }}" class="gv-btn gv-btn-primary">+ Create new release</a>
+    </div>
+
+    <div class="gv-stats-row">
+      <div class="gv-stat-card">
+        <div class="gv-stat-value">{{ total_count }}</div>
+        <div class="gv-stat-label">Total Releases</div>
+      </div>
+      <div class="gv-stat-card">
+        <div class="gv-stat-value" style="color: var(--gv-green);">{{ published_count }}</div>
+        <div class="gv-stat-label">Published (Public)</div>
+      </div>
+      <div class="gv-stat-card">
+        <div class="gv-stat-value" style="color: var(--gv-amber);">{{ draft_count }}</div>
+        <div class="gv-stat-label">Drafts (Admin Only)</div>
+      </div>
+    </div>
+
+    {% if games %}
+    <div class="gv-table-wrap">
+      <table class="gv-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Version</th>
+            <th>Status</th>
+            <th>SHA-256 Checksum</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for game in games %}
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center;">
+                {% if game['cover_key'] %}
+                <img src="{{ url_for('game_cover', game_id=game['id']) }}" alt="" class="gv-admin-mini-thumb">
+                {% endif %}
+                <strong>
+                  <a href="{{ url_for('game_detail', game_id=game['id']) }}">{{ game['title'] }}</a>
+                </strong>
+              </div>
+            </td>
+            <td>{{ game['genre'] }}</td>
+            <td class="gv-mono">{{ game['version'] }}</td>
+            <td>
+              <span class="gv-status-pill {% if game['status'] == 'Published' %}gv-status-published{% else %}gv-status-draft{% endif %}">
+                {{ game['status'] }}
+              </span>
+            </td>
+            <td class="gv-mono" title="{{ game['checksum_sha256'] }}">
+              {{ game['checksum_sha256'][:16] }}...
+            </td>
+            <td style="font-size: 13px; color: var(--gv-text-muted);">{{ game['updated_at'] }}</td>
+            <td>
+              <div class="gv-table-actions">
+                <a href="{{ url_for('game_detail', game_id=game['id']) }}" class="gv-btn gv-btn-secondary gv-btn-sm">View</a>
+                <a href="{{ url_for('admin_edit', game_id=game['id']) }}" class="gv-btn gv-btn-outline gv-btn-sm">Edit</a>
+                <form method="post" action="{{ url_for('admin_delete', game_id=game['id']) }}"
+                      onsubmit="return confirm('Delete release \'{{ game['title']|e }}\'? This action is logged.');"
+                      style="display: inline;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="gv-btn gv-btn-danger gv-btn-sm">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="gv-empty-state">
+      <p>No game releases found. Click <strong>+ Create new release</strong> to publish your first build.</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

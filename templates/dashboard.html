@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Browse Games - GameVault{% endblock %}
+
+{% block content %}
+<div class="gv-page-container">
+  <div class="gv-browse-layout">
+    <!-- Left Filter Sidebar (itch.io Browse Sidebar) -->
+    <aside class="gv-sidebar" aria-label="Game filters">
+      <h2 class="gv-sidebar-title">Filter Results</h2>
+
+      <div class="gv-filter-group">
+        <h3 class="gv-filter-heading">Release Status</h3>
+        <ul class="gv-filter-list">
+          {% if current_role == 'ADMIN' %}
+          <li>
+            <a href="{{ url_for('dashboard', q=search_query, genre=genre_filter) }}"
+              class="gv-filter-link {% if not status_filter %}active{% endif %}">
+              <span>All Releases</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('dashboard', q=search_query, genre=genre_filter, status='Published') }}"
+              class="gv-filter-link {% if status_filter == 'Published' %}active{% endif %}">
+              <span>Published</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('dashboard', q=search_query, genre=genre_filter, status='Draft') }}"
+              class="gv-filter-link {% if status_filter == 'Draft' %}active{% endif %}">
+              <span>Draft (Internal)</span>
+            </a>
+          </li>
+          {% else %}
+          <li>
+            <span class="gv-filter-link active">
+              <span>Published Only</span>
+              <span>&#128274;</span>
+            </span>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="gv-filter-group">
+        <h3 class="gv-filter-heading">Genre</h3>
+        <ul class="gv-filter-list">
+          <li>
+            <a href="{{ url_for('dashboard', q=search_query, status=status_filter if current_role == 'ADMIN' else '') }}"
+              class="gv-filter-link {% if not genre_filter %}active{% endif %}">
+              <span>All Genres</span>
+            </a>
+          </li>
+          {% for genre in genres %}
+          <li>
+            <a href="{{ url_for('dashboard', q=search_query, genre=genre, status=status_filter if current_role == 'ADMIN' else '') }}"
+              class="gv-filter-link {% if genre_filter == genre %}active{% endif %}">
+              <span>{{ genre }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="gv-filter-group">
+        <h3 class="gv-filter-heading">Session Policy</h3>
+        <div class="gv-security-note">
+          <div><strong>Signed in as:</strong> {{ current_user }}</div>
+          <div><strong>Role:</strong> {{ current_role }}</div>
+          <div style="margin-top: 6px;">
+            {% if current_role == 'ADMIN' %}
+            Full CRUD access enabled. Both <em>Published</em> and <em>Draft</em> builds are visible.
+            {% else %}
+            Least Privilege active: read-only catalog filtered strictly to <em>Published</em> builds.
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Browse Grid (itch.io Storefront Cards) -->
+    <section class="gv-browse-main">
+      <div class="gv-browse-header">
+        <h1 class="gv-browse-title">
+          Top Game Releases
+          <span class="gv-result-count">({{ games|length }} result{{ '' if games|length == 1 else 's' }})</span>
+        </h1>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          {% if search_query or genre_filter or (current_role == 'ADMIN' and status_filter) %}
+          <a href="{{ url_for('dashboard') }}" class="gv-btn gv-btn-secondary gv-btn-sm">Clear filters</a>
+          {% endif %}
+          {% if current_role == 'ADMIN' %}
+          <a href="{{ url_for('admin_add') }}" class="gv-btn gv-btn-primary gv-btn-sm">+ Upload new release</a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if games %}
+      <div class="gv-game-grid">
+        {% for game in games %}
+        <article class="gv-game-card">
+          <a href="{{ url_for('game_detail', game_id=game['id']) }}"
+            class="gv-game-thumb {% if game['status'] == 'Published' %}gv-thumb-published{% else %}gv-thumb-draft{% endif %}">
+            {% if game['cover_key'] %}
+            <img src="{{ url_for('game_cover', game_id=game['id']) }}" alt="{{ game['title'] }} cover"
+              class="gv-thumb-img">
+            {% else %}
+            <span class="gv-thumb-pattern"></span>
+            <span class="gv-thumb-monogram">{{ game['title'] }}</span>
+            {% endif %}
+            <span class="gv-version-tag">{{ game['version'] }}</span>
+            <span
+              class="gv-status-pill gv-status-overlay {% if game['status'] == 'Published' %}gv-status-published{% else %}gv-status-draft{% endif %}">
+              {{ game['status'] }}
+            </span>
+          </a>
+
+          <div class="gv-game-body">
+            <div class="gv-game-title-row">
+              <h2 class="gv-game-title">
+                <a href="{{ url_for('game_detail', game_id=game['id']) }}">{{ game['title'] }}</a>
+              </h2>
+            </div>
+
+            <p class="gv-game-notes">{{ game['release_notes'] }}</p>
+
+            <div class="gv-game-meta">
+              <span>{{ game['genre'] }}</span>
+              <span>{{ game['updated_at'] }}</span>
+            </div>
+
+            <div class="gv-checksum-mini" title="SHA-256: {{ game['checksum_sha256'] }}">
+              SHA-256: {{ game['checksum_sha256'][:16] }}...
+            </div>
+
+            <div class="gv-game-actions">
+              <a href="{{ url_for('game_detail', game_id=game['id']) }}" class="gv-btn gv-btn-outline gv-btn-sm"
+                style="flex: 1;">
+                View Release
+              </a>
+              {% if current_role == 'ADMIN' %}
+              <a href="{{ url_for('admin_edit', game_id=game['id']) }}" class="gv-btn gv-btn-secondary gv-btn-sm">
+                Edit
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="gv-empty-state">
+        <p style="font-size: 16px; font-weight: 700; color: var(--gv-text-secondary);">No game releases match your
+          filter.</p>
+        <p>Try clearing your search query or selecting a different genre.</p>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Log in to your GameVault account{% endblock %}
+
+{% block header %}
+<header class="gv-login-header">
+  <a href="{{ url_for('login') }}" class="gv-login-brand">
+    <img src="{{ url_for('static', filename='icon.svg') }}" alt="GameVault Icon">
+    <span>GameVault</span>
+  </a>
+</header>
+{% endblock %}
+
+{% block flash_messages %}{% endblock %}
+
+{% block content %}
+<div class="gv-login-wrapper">
+  <section class="gv-login-card" aria-labelledby="login-heading">
+    <div class="gv-login-card-header">
+      <h1 id="login-heading">Log in to your GameVault account</h1>
+    </div>
+
+    <div class="gv-login-card-body">
+      {% if error %}
+      <div class="gv-alert gv-alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="gv-alert gv-alert-{{ category }} gv-flash">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('login') }}" novalidate>
+        <div class="gv-form-group">
+          <label class="gv-label" for="username">Username</label>
+          <input
+            class="gv-input"
+            type="text"
+            id="username"
+            name="username"
+            value="{{ submitted_username }}"
+            placeholder="Required"
+            autocomplete="username"
+            required
+            autofocus>
+        </div>
+
+        <div class="gv-form-group">
+          <label class="gv-label" for="password">Password</label>
+          <input
+            class="gv-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Required"
+            autocomplete="current-password"
+            required>
+        </div>
+
+        <div class="gv-login-actions">
+          <button type="submit" class="gv-btn gv-btn-primary">Log in</button>
+          <span class="gv-muted-inline">
+            Protected by <span style="text-decoration: underline;">RBAC Session</span>
+          </span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <nav class="gv-login-site-footer" aria-label="Footer links">
+    <span>GAMEVAULT</span>
+    <span>RBAC</span>
+    <span>LEAST PRIVILEGE</span>
+    <span>CONTAINERIZED</span>
+  </nav>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

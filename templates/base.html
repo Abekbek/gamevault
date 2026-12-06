@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GameVault - Indie Release &amp; Publishing Hub{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% block header %}
+  {% if current_user %}
+  <header class="gv-header">
+    <div class="gv-header-inner">
+      <a href="{{ url_for('dashboard') }}" class="gv-brand">
+        <img src="{{ url_for('static', filename='icon.svg') }}" alt="GameVault Icon">
+        <span>GameVault</span>
+      </a>
+
+      <nav class="gv-nav" aria-label="Main navigation">
+        <a href="{{ url_for('dashboard') }}"
+           class="gv-nav-link {% if request.endpoint in ('dashboard', 'game_detail') %}active{% endif %}">
+          Browse Games
+        </a>
+        {% if current_role == 'ADMIN' %}
+        <a href="{{ url_for('admin_panel') }}"
+           class="gv-nav-link {% if request.endpoint == 'admin_panel' %}active{% endif %}">
+          Creator Dashboard
+        </a>
+        <a href="{{ url_for('admin_add') }}"
+           class="gv-nav-link {% if request.endpoint in ('admin_add', 'admin_edit') %}active{% endif %}">
+          Upload Game
+        </a>
+        {% endif %}
+      </nav>
+
+      <form class="gv-header-search" action="{{ url_for('dashboard') }}" method="get">
+        <input type="text" name="q" value="{{ request.args.get('q', '') }}"
+               placeholder="Search for games, genres, or versions..." aria-label="Search games">
+        <button type="submit" aria-label="Submit search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+
+      <div class="gv-header-user">
+        <span class="gv-user-chip">
+          <span>{{ current_user }}</span>
+          <span class="gv-role-badge {% if current_role == 'ADMIN' %}gv-role-admin{% else %}gv-role-user{% endif %}">
+            {{ current_role }}
+          </span>
+        </span>
+        <a href="{{ url_for('logout') }}" class="gv-btn gv-btn-secondary gv-btn-sm">Log out</a>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+  {% endblock %}
+
+  <main>
+    {% block flash_messages %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="gv-page-container gv-flash-container" style="padding-bottom: 0;">
+        {% for category, message in messages %}
+          <div class="gv-alert gv-alert-{{ category }} gv-flash">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  {% if current_user %}
+  <footer class="gv-footer">
+    <span>GameVault - Secure Containerized Game Release &amp; Publishing System</span>
+    <span>RBAC Active &bull; Non-Root Container &bull; HttpOnly Session</span>
+  </footer>
+  {% endif %}
+  {% endblock %}
+
+  <script>
+    (function () {
+      var flashes = document.querySelectorAll(".gv-flash");
+      if (!flashes.length) return;
+      setTimeout(function () {
+        flashes.forEach(function (el) {
+          el.classList.add("gv-flash-hiding");
+          setTimeout(function () {
+            var container = el.closest(".gv-flash-container");
+            el.remove();
+            if (container && !container.querySelector(".gv-flash")) {
+              container.remove();
+            }
+          }, 350);
+        });
+      }, 3000);
+    })();
+  </script>
+</body>
+</html>
